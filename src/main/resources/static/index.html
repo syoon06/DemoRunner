@@ -47,20 +47,39 @@
 </head>
 
 <body>
-<label for="buildingOne"> <b>Name of the first academic building.</b></label>
+<label> <b>Name of the first academic building.</b></label>
 <br>
-<input type="text" id="buildingOne" name="buildingOne" placeholder="Enter a building name...">
+<input type="text" id="buildingOne" name="first" placeholder="Enter a building name...">
 
 <br>
 <br>
 
-<label for="buildingTwo"><b>Name of the second academic building. </b></label>
+<label> <b>Name of the second academic building. </b></label>
 <br>
-<input type="text" id="buildingTwo" name="buildingTwo" placeholder="Enter a building name...">
+<input type="text" id="buildingTwo" name="second" placeholder="Enter a building name...">
+
+<br>
+<br>
+
+<button id="submit" onClick="runAlgorithm()"> Submit This Schedule </button>
+<div id="output"> </div>
+
 
 
 <script>
+    function runAlgorithm() {
+        let first = document.getElementById("buildingOne").value;
+        let second = document.getElementById("buildingTwo").value;
 
+        fetch("/check", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify([first, second])
+        })
+        .then(res => res.text())
+        .then(text => {document.getElementById("score").innerText = text;
+        });
+    }
 </script>
 
 </body>
