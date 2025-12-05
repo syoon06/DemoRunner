@@ -74,19 +74,19 @@
 
         let resultingString = await algOutput.text();
 
-        if (resultingString.includes("At least one of the buildings entered does not exist.")) {
+        if (resultingString.includes("are on the opposite sides of the main campus")) {
             output.style.color = "red";
         }
-        else if (resultingString.includes("These buildings are on the opposite sides of the main campus")) {
+        else if (resultingString.includes("At least one of the buildings entered does not exist.")) {
             output.style.color = "red";
         }
-        else if (resultingString.includes("Distance between the two building is too great!")) {
+        else if (resultingString.includes("are too far from each other (walking distance-wise)")) {
             output.style.color = "red";
         }
-        else if (resultingString.includes("Distance is manageable,")) {
+        else if (resultingString.includes("but please beware of possible congestions due to traffic or on the occasions")) {
             output.style.color = "yellow";
         }
-        else if (resultingString.includes("This commute looks good!")) {
+        else if (resultingString.includes("You may try another schedule if you wish.")) {
             output.style.color = "green";
         }
         else {

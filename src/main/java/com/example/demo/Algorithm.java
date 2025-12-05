@@ -147,17 +147,21 @@ public class Algorithm {
         }
 
         if (buildingA.getIsOnCampus() != buildingB.getIsOnCampus()) {
-            return "These buildings are on the opposite sides of the main campus. Try a different section!";
+            return buildingA.getBuildingName() + " and " + buildingB.getBuildingName() +
+                    " are on the opposite sides of the main campus. Try a different section!";
         }
         if (Math.abs((buildingA.getMainQuadrant() - buildingB.getMainQuadrant())) == 2) {
-            return "Distance between the two building is too great! Consider a different section.";
+            return buildingA.getBuildingName() + " and " + buildingB.getBuildingName() +
+                    " are too far from each other (walking distance-wise). Try a different section!";
         }
         if (buildingA.getMainQuadrant() != buildingB.getMainQuadrant() && ((buildingA.getNearIncline() ||
                 buildingB.getNearIncline()) || (buildingA.getNearTraffic() || buildingB.getNearTraffic()))) {
-            return "Distance is manageable, but please beware of possible congestions due to traffic or on the" +
-                    " occasions of inclement weather.";
+            return "The distance between " + buildingA.getBuildingName() + " and " + buildingB.getBuildingName() +
+                    " is manageable, but please beware of possible congestions due to traffic or on the occasions of " +
+                    "inclement weather.";
         }
-        return "This commute looks good! Try testing a different schedule!";
+        return "The commute between " + buildingA.getBuildingName() + " and " + buildingB.getBuildingName() +
+                " looks good. You may try another schedule if you wish.";
     }
 
 
