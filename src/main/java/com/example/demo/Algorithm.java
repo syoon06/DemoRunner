@@ -85,17 +85,13 @@ public class Algorithm {
                 false, false));
         academicBuildings.add(new AcademicBuilding(true, 4, "Torgerson Hall",
                 true, true));
-        academicBuildings.add(new AcademicBuilding(false, 5, "Graduate Life Center",
-                false, false));
         academicBuildings.add(new AcademicBuilding(false, 5, "Hillcrest Hall",
                 false, false));
-        academicBuildings.add(new AcademicBuilding(false, 5, "Squires Student Center",
+        academicBuildings.add(new AcademicBuilding(true, 4, "Squires Student Center",
                 false, false));
         academicBuildings.add(new AcademicBuilding(false, 5, "Moss Arts Center",
                 false, false));
         academicBuildings.add(new AcademicBuilding(false, 5, "Hutcheson Hall",
-                false, false));
-        academicBuildings.add(new AcademicBuilding(false, 5, "Graduate Life Center",
                 false, false));
         academicBuildings.add(new AcademicBuilding(false, 5, "Sandy Hall",
                 false, false));
@@ -123,6 +119,8 @@ public class Algorithm {
                 false, false));
         academicBuildings.add(new AcademicBuilding(false, 5, "Engel Hall",
                 false, false));
+        academicBuildings.add(new AcademicBuilding(false, 5, "McComas Hall",
+                true, true));
     }
 
     /**
@@ -149,7 +147,7 @@ public class Algorithm {
         }
 
         if (buildingA.getIsOnCampus() != buildingB.getIsOnCampus()) {
-            return "Insufficient time to make it to the next class! Try a different section";
+            return "These buildings are on the opposite sides of the main campus. Try a different section!";
         }
         if (Math.abs((buildingA.getMainQuadrant() - buildingB.getMainQuadrant())) == 2) {
             return "Distance between the two building is too great! Consider a different section.";
@@ -157,7 +155,7 @@ public class Algorithm {
         if (buildingA.getMainQuadrant() != buildingB.getMainQuadrant() && ((buildingA.getNearIncline() ||
                 buildingB.getNearIncline()) || (buildingA.getNearTraffic() || buildingB.getNearTraffic()))) {
             return "Distance is manageable, but please beware of possible congestions due to traffic or on the" +
-                    "occasions of inclement weather";
+                    " occasions of inclement weather.";
         }
         return "This commute looks good! Try testing a different schedule!";
     }

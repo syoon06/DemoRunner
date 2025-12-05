@@ -29,6 +29,12 @@
       background-color: #c9770a;
       color: white;
     }
+
+
+    div {
+        text-align: center;
+        font-size: 25px;
+    }
 </style>
 <head>
     <meta charset="UTF-8">
@@ -47,38 +53,65 @@
 </head>
 
 <body>
-<label> <b>Name of the first academic building.</b></label>
+<label for="buildingOne"> <b>Name of the first academic building.</b></label>
 <br>
 <input type="text" id="buildingOne" name="first" placeholder="Enter a building name...">
 
 <br>
 <br>
 
-<label> <b>Name of the second academic building. </b></label>
+<label for="buildingTwo"> <b>Name of the second academic building. </b></label>
 <br>
-<input type="text" id="buildingTwo" name="second" placeholder="Enter a building name...">
+</label><input type="text" id="buildingTwo" name="second" placeholder="Enter a building name...">
 
 <br>
 <br>
 
-<button id="submit" onClick="runAlgorithm()"> Submit This Schedule </button>
-<div id="output"> </div>
+<button id="submit" onClick="runAlgorithm()"> Try This Schedule! </button>
+
+<br>
+<br>
+
+<div id="output"><b></b></div>
 
 
 
 <script>
-    function runAlgorithm() {
-        let first = document.getElementById("buildingOne").value;
-        let second = document.getElementById("buildingTwo").value;
+    async function runAlgorithm() {
+        let firstRaw = document.getElementById("buildingOne").value;
+        let first = firstRaw.trim();
 
-        fetch("/check", {
+        let secondRaw = document.getElementById("buildingTwo").value;
+        let second = secondRaw.trim();
+
+        let algOutput = await fetch("/check", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify([first, second])
-        })
-        .then(res => res.text())
-        .then(text => {document.getElementById("score").innerText = text;
         });
+
+        let resultingString = await algOutput.text();
+
+        if (resultingString.includes("At least one of the buildings entered does not exist.")) {
+            output.style.color = "red";
+        }
+        else if (resultingString.includes("These buildings are on the opposite sides of the main campus")) {
+            output.style.color = "red";
+        }
+        else if (resultingString.includes("Distance between the two building is too great!")) {
+            output.style.color = "red";
+        }
+        else if (resultingString.includes("Distance is manageable,")) {
+            output.style.color = "yellow";
+        }
+        else if (resultingString.includes("This commute looks good!")) {
+            output.style.color = "green";
+        }
+        else {
+            output.style.color = "red";
+        }
+
+        document.getElementById("output").innerText = resultingString;
     }
 </script>
 
