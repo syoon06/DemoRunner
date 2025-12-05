@@ -46,6 +46,7 @@ public class AcademicBuilding {
      * @return The building's name.
      */
     public String getBuildingName() {
+
         return this.buildingName;
     }
 
@@ -55,6 +56,7 @@ public class AcademicBuilding {
      * @return true/false depending on whether this condition is true or not.
      */
     public boolean getNearTraffic() {
+
         return this.nearTrafficRoute;
     }
 
@@ -64,6 +66,7 @@ public class AcademicBuilding {
      * @return true/false, depending on the condition.
      */
     public boolean getNearIncline() {
+
         return this.nearIncline;
     }
 }
