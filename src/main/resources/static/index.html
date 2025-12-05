@@ -6,63 +6,43 @@
     background-color: #eba9a9;
     }
 
-    .navigationBar {
-      background-color: maroon;
-      overflow: hidden;
-    }
-
-    .navigationBar a {
-      float: left;
-      color: #f2f2f2;
-      text-align: center;
-      padding: 10px 10px;
-      text-decoration: none;
-      font-size: 24px;
-    }
-
-    .navigationBar a:hover {
-      background-color: #c9770a;
-      color: black;
-    }
-
-    .navigationBar a.active {
-      background-color: #c9770a;
-      color: white;
-    }
-
-
     div {
         text-align: center;
         font-size: 25px;
     }
+
+
 </style>
 <head>
     <meta charset="UTF-8">
-    <title>VTCOMMUTECALC</title>
+    <title>VT Commute Time Calculator</title>
     <h1 style="text-align: center; text-decoration: underline;">
         Virginia Tech Commute-Time Indicator for Course Registration
     </h1>
 
-    <div class="navigationBar">
+    <h2 style="text-align: center; font-size: 45px; background-color: maroon; color: orange;"><b>>HOMEPAGE<</b></h2>
 
-        <a class="active" href="#homepage">Homepage</a>
-        <a href="#testyourschedule">Test A Schedule</a>
-        <a href="#about">About</a>
-
-    </div>
 </head>
 
 <body>
-<label for="buildingOne"> <b>Name of the first academic building.</b></label>
+<h1> <u>Test your schedule!</u></h1>
+<img src="https://i.pinimg.com/474x/98/fd/41/98fd415643ef18d27af2f55af5b5d288.jpg" alt="hokie bird" width="150" height="150">
+
+<p><b>Note:</b> Please put the official name of the academic buildings in this text field. For instance,
+    instead of saying "durham", you would put "Durham Hall". This checks how viable the commute is
+    based on three key criteria: distance, weather, and traffic/congestion. Try testing a schedule below!</p>
+<img src="https://i.graphicmama.com/uploads/2021/12/61c05e7a9799e-funny-cartoon-clock.png" alt="cartoon clock guy lol" width="150" height="150" style="float:right">
+
+<label for="buildingOne" style="font-size: 20px;"><b>Name of the first academic building.</b></label>
 <br>
 <input type="text" id="buildingOne" name="first" placeholder="Enter a building name...">
 
 <br>
 <br>
 
-<label for="buildingTwo"> <b>Name of the second academic building. </b></label>
+<label for="buildingTwo" style="font-size: 20px;"> <b>Name of the second academic building. </b></label>
 <br>
-</label><input type="text" id="buildingTwo" name="second" placeholder="Enter a building name...">
+<label><input type="text" id="buildingTwo" name="second" placeholder="Enter a building name..."></label>
 
 <br>
 <br>
@@ -73,6 +53,8 @@
 <br>
 
 <div id="output"><b></b></div>
+
+<p style="position: absolute; bottom: 0; right: 0; margin: 0;"><b>@2025 SungJu Yoon [EXPERIMENTAL VER.]</b></p>
 
 
 
