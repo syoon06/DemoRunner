@@ -126,9 +126,9 @@ public class Algorithm {
     /**
      * Finding the associated building.
      *
-     * @return The building (or null, if it can not find it).
+     * @return The building (or it will throw an illegal argument exception).
      */
-    private AcademicBuilding getBuilding(String name) {
+    public AcademicBuilding getBuilding(String name){
         for (int i = 0; i < academicBuildings.size(); i++) {
             if (academicBuildings.get(i) != null && academicBuildings.get(i).getBuildingName().equals(name)) {
                 return academicBuildings.get(i);

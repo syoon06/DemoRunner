@@ -1,9 +1,16 @@
+// This is the test class for AcademicBuilding. It is a very generic test class and does not encompass all
+// edge cases.
+
 package com.example.demo;
 
 public class AcademicBuildingTest {
 
     // I don't know how to import student.TestCase into IntelliJ, so test cases are going to be
     // a bunch of print statements.
+
+    /**
+     * Default constructor.
+     */
     public AcademicBuildingTest() {
         // Using default constructor.
     }
@@ -94,22 +101,22 @@ public class AcademicBuildingTest {
      *
      */
     public void runTestsCases() {
-        System.out.println("The expected value is 'Holden Hall'. The resulting answer is: ");
+        System.out.println("The expected value is 'Holden Hall'. Do names match?: ");
         System.out.println(this.testGetBuildingName());
 
-        System.out.println("The expected value is true. The resulting answer is: ");
+        System.out.println("The expected value is that it is on main side of main campus. Is this true?: ");
         System.out.println(this.testGetIsOnCampus());
 
-        System.out.println("The expected value is false. The resulting answer is: ");
+        System.out.println("The expected value is that it is near an incline. This should yield false.: ");
         System.out.println(this.testGetNearIncline());
 
-        System.out.println("The expected value is true. The resulting answer is: ");
+        System.out.println("The expected value is that it is near congestion/traffic. Is this true?: ");
         System.out.println(this.testGetNearTraffic());
 
-        System.out.println("The expected value is -1. The resulting answer is: ");
+        System.out.println("The expected value is that this building is not on main campus. Is this true?: ");
         System.out.println(this.testGetMainQuadrantFalse());
 
-        System.out.println("The expected value is 4. The resulting answer is: ");
+        System.out.println("The expected value is that this building is on the fourth quadrant. Is this true?: ");
         System.out.println(this.testGetMainQuadrantTrue());
 
         // End of test cases:
