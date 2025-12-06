@@ -1,3 +1,8 @@
+// This is the class that defines the algorithm used to calculate whether the commute between two buildings
+// are feasible or not.
+
+// By: SungJu Yoon
+
 package com.example.demo;
 
 import java.util.ArrayList;
@@ -9,16 +14,18 @@ public class Algorithm {
     private boolean trafficOption;
 
     // Constructors:
+
+    /**
+     * This is the constructor. It initializes all academic buildings on the main campus and users have the
+     * option to determine whether they want to consider potential traffic/risks associated with inclement weather.
+     * @param weather
+     * @param traffic
+     */
     public Algorithm(boolean weather, boolean traffic) {
         this.weatherOption = weather;
         this.trafficOption = traffic;
 
         this.academicBuildings = new ArrayList<AcademicBuilding>();
-
-        // Basic error handling.
-        if (!weather && !traffic) {
-            throw new IllegalArgumentException("You must select at least ONE option.");
-        }
 
         // Initializing campus building list:
         academicBuildings.add(new AcademicBuilding(true, 1, "Surge Space Building",
@@ -126,7 +133,7 @@ public class Algorithm {
     /**
      * Finding the associated building.
      *
-     * @return The building (or it will throw an illegal argument exception).
+     * @return The building (or it returns null).
      */
     public AcademicBuilding getBuilding(String name){
         for (int i = 0; i < academicBuildings.size(); i++) {
@@ -137,6 +144,19 @@ public class Algorithm {
         return null;
     }
 
+    /**
+     * This is the main algorithm. If either buildings are null, it will return an error message. It compares
+     * two buildings by seeing whether they are diagonally across the main side of main-campus (in which that is
+     * too far), or if any building is near somewhere that is historically congested/risky when it comes to
+     * inclement weather, etc. If they are just on the completely opposite sides (not even on main campus), it would
+     * not be feasible. If these constraints are not met, then the commute is viable. More explanation in the
+     * video.
+     *
+     * @param firstBuildingName
+     * @param secondBuildingName
+     *
+     * @return The message describing whether the commute is do-able or not.
+     */
     public String mainAlgorithm(String firstBuildingName, String secondBuildingName) {
         AcademicBuilding buildingA = this.getBuilding(firstBuildingName);
         AcademicBuilding buildingB = this.getBuilding(secondBuildingName);

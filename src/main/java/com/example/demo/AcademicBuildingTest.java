@@ -1,6 +1,8 @@
 // This is the test class for AcademicBuilding. It is a very generic test class and does not encompass all
 // edge cases.
 
+// By: SungJu Yoon
+
 package com.example.demo;
 
 public class AcademicBuildingTest {

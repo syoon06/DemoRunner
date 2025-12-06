@@ -1,6 +1,8 @@
 // This is the test class for Algorithm. These are just generic test cases. They do not encompass
 // all the possible edge cases.
 
+// By: SungJu Yoon
+
 package com.example.demo;
 
 public class AlgorithmTest {

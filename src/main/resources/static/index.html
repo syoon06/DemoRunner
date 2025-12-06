@@ -1,5 +1,10 @@
+<!-- This is the interface design of the website. -->
+<!-- By: SungJu Yoon -->
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- We are making the background light red. Additionally, we are formatting the output text to have a large font and be centered on the page.-->
 <style>
 
     body {
@@ -13,6 +18,9 @@
 
 
 </style>
+
+<!--  This is the header. The tab title is initialized and the header is the big title when you open the page.-->
+<!--  There is also a color background to make it look like a navigation bar.-->
 <head>
     <meta charset="UTF-8">
     <title>VT Commute Time Calculator</title>
@@ -24,6 +32,7 @@
 
 </head>
 
+<!--  I add a description (on instructions for how to use.) and some pictures (that are for aesthetic purposes)-->
 <body>
 <h1> <u>Test your schedule!</u></h1>
 <img src="https://i.pinimg.com/474x/98/fd/41/98fd415643ef18d27af2f55af5b5d288.jpg" alt="hokie bird" width="150" height="150">
@@ -33,6 +42,7 @@
     based on three key criteria: distance, weather, and traffic/congestion. Try testing a schedule below!</p>
 <img src="https://i.graphicmama.com/uploads/2021/12/61c05e7a9799e-funny-cartoon-clock.png" alt="cartoon clock guy lol" width="150" height="150" style="float:right">
 
+<!--  These are the textboxes + associated labels. This is where the user enters the buildings they want to compare.-->
 <label for="buildingOne" style="font-size: 20px;"><b>Name of the first academic building.</b></label>
 <br>
 <input type="text" id="buildingOne" name="first" placeholder="Enter a building name...">
@@ -47,17 +57,28 @@
 <br>
 <br>
 
+<!--  This is where they submit the buildings they want to try out. It makes a call to our event handler.-->
 <button id="submit" onClick="runAlgorithm()"> Try This Schedule! </button>
 
 <br>
 <br>
 
+<!--  This is the line of text that will be updated when our algorithm call is successful. -->
 <div id="output"><b></b></div>
 
+
+<!--  This is just some copyright branding, haha.-->
 <p style="position: absolute; bottom: 0; right: 0; margin: 0;"><b>@2025 SungJu Yoon [EXPERIMENTAL VER.]</b></p>
 
 
 
+<!--  This is the algorithm. We are using an async + await because the timing is user-dependent (when they enter text)-->
+<!--  It saves their input (and trims whitespaces) and saves it in a variable, which will be passed in.-->
+<!--  This wraps the input as a JSON object and sends the information to the RouteController as a String array. -->
+<!--  Then, the resulting text is saved. Depending on what it returns, it will pick the color best associated with the outcome.-->
+<!--  Then the update is made. -->
+<!--  I have used an LLM (ChatGPT, GPT-5) here. I was unsure how to format the fetch() call and wrap the textbox inputs into a JSON object.-->
+<!--  So, I used ChatGPT on that part, as an expert to explain how it works. -->
 <script>
     async function runAlgorithm() {
         let firstRaw = document.getElementById("buildingOne").value;

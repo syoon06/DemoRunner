@@ -1,3 +1,7 @@
+// This is the class that defines an Academic Building.
+
+// By: SungJu Yoon
+
 package com.example.demo;
 
 public class AcademicBuilding {
@@ -9,6 +13,15 @@ public class AcademicBuilding {
     private boolean nearIncline;
 
     // Constructors:
+
+    /**
+     * This is the constructor that initializes an academic building.
+     * @param inputOnCampus
+     * @param inputQuadrant
+     * @param inputName
+     * @param inputNearTraffic
+     * @param inputNearIncline
+     */
     public AcademicBuilding(boolean inputOnCampus, int inputQuadrant, String inputName, boolean inputNearTraffic,
                             boolean inputNearIncline) {
         this.isOnMainCampus = inputOnCampus;
